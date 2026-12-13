@@ -1,9 +1,29 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useLayoutEffect, useRef, useState } from 'react';
 import { CONTACT_INFO, IMAGES, NOVAIRE_MAPS_URL, ServiceOption } from '../data/novaireData';
+import {
+  animateSplitWords,
+  animateStaggerGroup,
+  gsap,
+  MOTION_EASE,
+  prefersReducedMotion,
+} from '../motion/gsapConfig';
+import { MagneticWrap } from './MagneticButton';
 import { PhotoUploadField, UploadedPhoto } from './PhotoUploadField';
 import { FacebookLogo, InstagramLogo } from './SocialIcons';
+import { SplitWords } from './SplitWords';
 
 export function ContactAndFooter() {
+  const contactSectionRef = useRef<HTMLElement | null>(null);
+  const contactHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const contactLeftRef = useRef<HTMLDivElement | null>(null);
+  const contactFormWrapRef = useRef<HTMLDivElement | null>(null);
+
+  const ctaBarRef = useRef<HTMLElement | null>(null);
+  const ctaHeadingRef = useRef<HTMLHeadingElement | null>(null);
+
+  const footerRef = useRef<HTMLElement | null>(null);
+  const footerGridRef = useRef<HTMLDivElement | null>(null);
+
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -38,25 +58,108 @@ export function ContactAndFooter() {
     setDetails('');
   };
 
+  useLayoutEffect(() => {
+    const contactEl = contactSectionRef.current;
+    const ctaEl = ctaBarRef.current;
+    const footerEl = footerRef.current;
+
+    const ctx = gsap.context(() => {
+      if (contactEl) {
+        animateSplitWords(contactHeadingRef.current, {
+          trigger: contactEl,
+          start: 'top 82%',
+          stagger: 0.045,
+        });
+
+        if (contactLeftRef.current) {
+          animateStaggerGroup(
+            contactLeftRef.current.querySelectorAll('.contact-reveal-item'),
+            {
+              trigger: contactEl,
+              start: 'top 82%',
+              stagger: 0.085,
+              x: -14,
+              y: 0,
+            }
+          );
+        }
+
+        if (!prefersReducedMotion() && contactFormWrapRef.current) {
+          gsap.fromTo(
+            contactFormWrapRef.current,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.85,
+              ease: MOTION_EASE.editorial,
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: contactEl,
+                start: 'top 80%',
+                once: true,
+              },
+            }
+          );
+        }
+      }
+
+      if (ctaEl) {
+        animateSplitWords(ctaHeadingRef.current, {
+          trigger: ctaEl,
+          start: 'top 88%',
+          stagger: 0.045,
+        });
+
+        animateStaggerGroup(ctaEl.querySelectorAll('.cta-bar-item'), {
+          trigger: ctaEl,
+          start: 'top 88%',
+          stagger: 0.09,
+          y: 18,
+        });
+      }
+
+      if (footerEl && footerGridRef.current) {
+        animateStaggerGroup(footerGridRef.current.querySelectorAll('.footer-col'), {
+          trigger: footerEl,
+          start: 'top 88%',
+          stagger: 0.09,
+          y: 22,
+        });
+      }
+    });
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <>
       {/* 13. CONTACT DETAILS LEFT, FORM RIGHT */}
-      <section id="contact" className="w-full bg-surface py-section-sm md:py-section-lg">
+      <section
+        ref={contactSectionRef}
+        id="contact"
+        className="w-full bg-surface py-section-sm md:py-section-lg"
+      >
         <div className="max-w-[1140px] mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
-          <div className="md:col-span-5 flex flex-col gap-gutter-lg">
+          <div ref={contactLeftRef} className="md:col-span-5 flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-xs">
-              <p className="font-body text-label-sm uppercase text-accent-text">Contact Us</p>
-              <h2 className="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface">
-                Or Send The Form.
+              <p className="contact-reveal-item font-body text-label-sm uppercase text-accent-text">
+                Contact Us
+              </p>
+              <h2
+                ref={contactHeadingRef}
+                className="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface"
+              >
+                <SplitWords text="Or Send The Form." />
               </h2>
-              <p className="font-body text-body-md text-on-surface-variant">
+              <p className="contact-reveal-item font-body text-body-md text-on-surface-variant">
                 Reach out directly to schedule a free estimate in Calgary or nearby
                 communities.
               </p>
             </div>
 
             <div className="flex flex-col gap-gutter-md">
-              <div className="flex items-start gap-gutter-sm">
+              <div className="contact-reveal-item flex items-start gap-gutter-sm">
                 <span
                   className="material-symbols-outlined text-xl text-accent-text mt-0.5"
                   aria-hidden="true"
@@ -75,7 +178,7 @@ export function ContactAndFooter() {
                   </a>
                 </div>
               </div>
-              <div className="flex items-start gap-gutter-sm">
+              <div className="contact-reveal-item flex items-start gap-gutter-sm">
                 <span
                   className="material-symbols-outlined text-xl text-accent-text mt-0.5"
                   aria-hidden="true"
@@ -96,7 +199,7 @@ export function ContactAndFooter() {
                   </a>
                 </div>
               </div>
-              <div className="flex items-start gap-gutter-sm">
+              <div className="contact-reveal-item flex items-start gap-gutter-sm">
                 <span
                   className="material-symbols-outlined text-xl text-accent-text mt-0.5"
                   aria-hidden="true"
@@ -114,7 +217,7 @@ export function ContactAndFooter() {
                       rel="noopener noreferrer"
                       aria-label="Novaire Property Services on Instagram"
                       title="Instagram"
-                      className="w-10 h-10 border border-outline-variant bg-surface-cream text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary flex items-center justify-center transition-colors duration-state-change"
+                      className="btn-architectural w-10 h-10 border border-outline-variant bg-surface-cream text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary flex items-center justify-center"
                     >
                       <InstagramLogo className="w-5 h-5" />
                     </a>
@@ -124,7 +227,7 @@ export function ContactAndFooter() {
                       rel="noopener noreferrer"
                       aria-label="Novaire Property Services on Facebook"
                       title="Facebook"
-                      className="w-10 h-10 border border-outline-variant bg-surface-cream text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary flex items-center justify-center transition-colors duration-state-change"
+                      className="btn-architectural w-10 h-10 border border-outline-variant bg-surface-cream text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary flex items-center justify-center"
                     >
                       <FacebookLogo className="w-5 h-5" />
                     </a>
@@ -134,7 +237,10 @@ export function ContactAndFooter() {
             </div>
           </div>
 
-          <div className="md:col-span-7 bg-surface-cream border border-outline-variant p-gutter-md md:p-gutter-xl">
+          <div
+            ref={contactFormWrapRef}
+            className="md:col-span-7 bg-surface-cream border border-outline-variant p-gutter-md md:p-gutter-xl"
+          >
             <form className="flex flex-col gap-gutter-md" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <label className="flex flex-col gap-gutter-xs">
@@ -238,7 +344,7 @@ export function ContactAndFooter() {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center px-gutter-lg py-3 bg-accent text-on-accent hover:bg-accent-hover hover:text-on-accent-hover rounded-none uppercase transition-colors duration-state-change cursor-pointer"
+                className="btn-architectural w-full inline-flex items-center justify-center px-gutter-lg py-3 bg-accent text-on-accent hover:bg-accent-hover hover:text-on-accent-hover rounded-none uppercase cursor-pointer"
               >
                 <span className="font-headline text-label-lg uppercase">
                   Request a Free Estimate
@@ -274,37 +380,50 @@ export function ContactAndFooter() {
 
       {/* 14A. GOLD CALL-TO-ACTION BAR */}
       <section
+        ref={ctaBarRef}
         aria-label="Call to Action"
         className="w-full bg-accent text-on-accent py-gutter-lg md:py-gutter-xl"
       >
         <div className="max-w-[1140px] mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md md:gap-gutter-lg">
           <div>
-            <p className="font-body text-label-sm uppercase">Ready To Clear Your Space?</p>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase">
-              Request a Free Estimate Today.
+            <p className="cta-bar-item font-body text-label-sm uppercase">
+              Ready To Clear Your Space?
+            </p>
+            <h2
+              ref={ctaHeadingRef}
+              className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase"
+            >
+              <SplitWords text="Request a Free Estimate Today." />
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-gutter-md w-full md:w-auto">
-            <a
-              href="#quote"
-              className="px-gutter-lg py-3 bg-surface text-on-surface hover:bg-surface-cream font-headline text-label-lg uppercase rounded-none transition-colors duration-state-change text-center whitespace-nowrap"
-            >
-              Request a Quote
-            </a>
-            <a
-              href={CONTACT_INFO.phoneHref}
-              className="px-gutter-lg py-3 border-2 border-on-accent text-on-accent hover:bg-primary hover:text-on-primary hover:border-primary font-headline text-label-lg uppercase rounded-none transition-colors duration-state-change text-center whitespace-nowrap tabular-nums"
-            >
-              {CONTACT_INFO.phoneDisplay}
-            </a>
+          <div className="cta-bar-item flex flex-wrap items-center gap-gutter-md w-full md:w-auto">
+            <MagneticWrap strength={5}>
+              <a
+                href="#quote"
+                className="btn-architectural inline-block px-gutter-lg py-3 bg-surface text-on-surface hover:bg-surface-cream font-headline text-label-lg uppercase rounded-none text-center whitespace-nowrap"
+              >
+                Request a Quote
+              </a>
+            </MagneticWrap>
+            <MagneticWrap strength={5}>
+              <a
+                href={CONTACT_INFO.phoneHref}
+                className="btn-architectural inline-block px-gutter-lg py-3 border-2 border-on-accent text-on-accent hover:bg-primary hover:text-on-primary hover:border-primary font-headline text-label-lg uppercase rounded-none text-center whitespace-nowrap tabular-nums"
+              >
+                {CONTACT_INFO.phoneDisplay}
+              </a>
+            </MagneticWrap>
           </div>
         </div>
       </section>
 
       {/* 14B. DARK FOREST GREEN FOOTER */}
-      <footer className="w-full bg-primary-deep text-on-primary-deep py-section-sm">
-        <div className="max-w-[1140px] mx-auto px-page-margin grid grid-cols-2 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl pb-gutter-xl border-b border-primary-muted/20">
-          <div className="col-span-2 md:col-span-4 flex flex-col gap-gutter-sm">
+      <footer ref={footerRef} className="w-full bg-primary-deep text-on-primary-deep py-section-sm">
+        <div
+          ref={footerGridRef}
+          className="max-w-[1140px] mx-auto px-page-margin grid grid-cols-2 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl pb-gutter-xl border-b border-primary-muted/20"
+        >
+          <div className="footer-col col-span-2 md:col-span-4 flex flex-col gap-gutter-sm">
             <img
               src={IMAGES.logoWhite}
               alt="Novaire Property Services"
@@ -317,73 +436,73 @@ export function ContactAndFooter() {
             </p>
           </div>
 
-          <div className="col-span-1 md:col-span-2 flex flex-col gap-gutter-xs">
+          <div className="footer-col col-span-1 md:col-span-2 flex flex-col gap-gutter-xs">
             <p className="font-body text-label-sm uppercase text-accent mb-gutter-xs">
               Company
             </p>
             <a
               href="#home"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               Home
             </a>
             <a
               href="#about"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               About
             </a>
             <a
               href="#service-area"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               Service Area
             </a>
             <a
               href="#faq"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               FAQ
             </a>
           </div>
 
-          <div className="col-span-1 md:col-span-3 flex flex-col gap-gutter-xs">
+          <div className="footer-col col-span-1 md:col-span-3 flex flex-col gap-gutter-xs">
             <p className="font-body text-label-sm uppercase text-accent mb-gutter-xs">
               Services
             </p>
             <a
               href="#services"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               Junk Removal
             </a>
             <a
               href="#services"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               Landscaping
             </a>
             <a
               href="#services"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               Lawn Mowing
             </a>
             <a
               href="#services"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               Winter Memberships
             </a>
           </div>
 
-          <div className="col-span-2 md:col-span-3 flex flex-col gap-gutter-xs">
+          <div className="footer-col col-span-2 md:col-span-3 flex flex-col gap-gutter-xs">
             <p className="font-body text-label-sm uppercase text-accent mb-gutter-xs">
               Contact
             </p>
             <a
               href={CONTACT_INFO.phoneHref}
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent tabular-nums"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change tabular-nums"
             >
               {CONTACT_INFO.phoneDisplay}
             </a>
@@ -391,7 +510,7 @@ export function ContactAndFooter() {
               href={NOVAIRE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-body text-body-sm text-on-primary-deep hover:text-accent"
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change"
             >
               Calgary, AB (Google Maps)
             </a>
@@ -402,7 +521,7 @@ export function ContactAndFooter() {
                 rel="noopener noreferrer"
                 aria-label="Novaire Property Services on Instagram"
                 title="Instagram"
-                className="w-9 h-9 border border-primary-muted/30 text-on-primary-deep hover:border-accent hover:text-accent flex items-center justify-center transition-colors duration-state-change"
+                className="btn-architectural w-9 h-9 border border-primary-muted/30 text-on-primary-deep hover:border-accent hover:text-accent flex items-center justify-center"
               >
                 <InstagramLogo className="w-4 h-4" />
               </a>
@@ -412,7 +531,7 @@ export function ContactAndFooter() {
                 rel="noopener noreferrer"
                 aria-label="Novaire Property Services on Facebook"
                 title="Facebook"
-                className="w-9 h-9 border border-primary-muted/30 text-on-primary-deep hover:border-accent hover:text-accent flex items-center justify-center transition-colors duration-state-change"
+                className="btn-architectural w-9 h-9 border border-primary-muted/30 text-on-primary-deep hover:border-accent hover:text-accent flex items-center justify-center"
               >
                 <FacebookLogo className="w-4 h-4" />
               </a>

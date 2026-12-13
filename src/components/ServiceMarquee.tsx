@@ -1,5 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { IMAGES, MARQUEE_ITEMS, ServiceOption } from '../data/novaireData';
+import { animateSplitWords, gsap } from '../motion/gsapConfig';
+import { SplitWords } from './SplitWords';
 
 interface ServiceMarqueeProps {
   onSelectService: (service: ServiceOption) => void;
@@ -8,6 +10,9 @@ interface ServiceMarqueeProps {
 const TRACK_COPIES = [0, 1, 2];
 
 export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const labelRef = useRef<HTMLParagraphElement | null>(null);
+
   useEffect(() => {
     const preloadUrls = [
       IMAGES.serviceJunkRemoval,
@@ -20,12 +25,42 @@ export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
       IMAGES.jobInstagram2,
     ];
 
-    preloadUrls.forEach((src) => {
-      const img = new Image();
-      img.referrerPolicy = 'no-referrer';
-      img.decoding = 'async';
-      img.src = src;
-    });
+    const warmCache = () => {
+      preloadUrls.forEach((src) => {
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.decoding = 'async';
+        img.src = src;
+      });
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === 'function') {
+      const idleId = win.requestIdleCallback(warmCache, { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(idleId);
+    }
+
+    const timerId = window.setTimeout(warmCache, 850);
+    return () => window.clearTimeout(timerId);
+  }, []);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const ctx = gsap.context(() => {
+      animateSplitWords(labelRef.current, {
+        trigger: section,
+        start: 'top 92%',
+        stagger: 0.035,
+        duration: 0.6,
+      });
+    }, section);
+
+    return () => ctx.revert();
   }, []);
 
   const handleItemClick = (service?: ServiceOption) => {
@@ -38,12 +73,16 @@ export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Service Categories"
       className="w-full bg-surface border-b border-outline-variant py-gutter-lg overflow-hidden"
     >
       <div className="flex flex-col items-center gap-gutter-md">
-        <p className="font-body text-label-sm uppercase text-on-surface-variant text-center px-page-margin">
-          Calgary Junk Removal &amp; Year-Round Property Care
+        <p
+          ref={labelRef}
+          className="font-body text-label-sm uppercase text-on-surface-variant text-center px-page-margin"
+        >
+          <SplitWords text="Calgary Junk Removal & Year-Round Property Care" />
         </p>
         <div className="w-full overflow-hidden">
           <div className="flex w-max animate-novaire-marquee transform-gpu">
@@ -60,7 +99,7 @@ export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
                       type="button"
                       tabIndex={dupIdx === 1 || copyIdx > 0 ? -1 : 0}
                       onClick={() => handleItemClick(item.service)}
-                      className="flex items-center gap-gutter-xs text-on-surface hover:text-accent-text transition-colors duration-state-change shrink-0 cursor-pointer"
+                      className="group flex items-center gap-gutter-xs text-on-surface hover:text-accent-text transition-all duration-state-change hover:-translate-y-0.5 shrink-0 cursor-pointer"
                     >
                       <span
                         className="material-symbols-outlined text-lg text-accent-text"

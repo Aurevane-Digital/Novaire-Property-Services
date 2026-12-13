@@ -9,10 +9,12 @@ import { ContactAndFooter } from './components/ContactAndFooter';
 import { HeaderHero } from './components/HeaderHero';
 import { ProofAndFaq } from './components/ProofAndFaq';
 import { QuoteSection } from './components/QuoteSection';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ServiceAreaSection } from './components/ServiceAreaSection';
 import { ServiceMarquee } from './components/ServiceMarquee';
 import { ServicesAndBanner } from './components/ServicesAndBanner';
 import { ServiceOption } from './data/novaireData';
+import { ScrollTrigger } from './motion/gsapConfig';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState<ServiceOption>('Junk Removal');
@@ -21,11 +23,23 @@ export default function App() {
   useEffect(() => {
     const handleQuota = () => setQuotaExceeded(true);
     window.addEventListener('gmp-quota-exceeded', handleQuota);
-    return () => window.removeEventListener('gmp-quota-exceeded', handleQuota);
+
+    let active = true;
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (active) ScrollTrigger.refresh();
+      });
+    }
+
+    return () => {
+      active = false;
+      window.removeEventListener('gmp-quota-exceeded', handleQuota);
+    };
   }, []);
 
   return (
     <div className="min-h-screen bg-surface text-on-surface font-body">
+      <ScrollProgressBar />
       {quotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>

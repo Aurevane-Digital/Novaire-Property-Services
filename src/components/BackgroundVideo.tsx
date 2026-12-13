@@ -35,20 +35,35 @@ export function BackgroundVideo({
       }
     };
 
+    let inView = false;
+
+    const syncPlayback = () => {
+      if (inView && !document.hidden) {
+        tryPlay();
+      } else if (!videoEl.paused) {
+        videoEl.pause();
+      }
+    };
+
+    const onVisibilityChange = () => {
+      syncPlayback();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     if (typeof IntersectionObserver === 'undefined') {
-      tryPlay();
-      return;
+      inView = true;
+      syncPlayback();
+      return () => {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      };
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
-        if (entry.isIntersecting) {
-          tryPlay();
-        } else if (!videoEl.paused) {
-          videoEl.pause();
-        }
+        inView = entry.isIntersecting;
+        syncPlayback();
       },
       {
         rootMargin: '80px 0px',
@@ -57,7 +72,10 @@ export function BackgroundVideo({
     );
 
     observer.observe(videoEl);
-    return () => observer.disconnect();
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      observer.disconnect();
+    };
   }, []);
 
   return (

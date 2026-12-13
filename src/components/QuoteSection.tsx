@@ -1,6 +1,16 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CONTACT_INFO, QUOTE_CHECKLIST, ServiceOption } from '../data/novaireData';
+import {
+  animateClipReveal,
+  animateSplitWords,
+  animateStaggerGroup,
+  gsap,
+  MOTION_EASE,
+  prefersReducedMotion,
+} from '../motion/gsapConfig';
+import { MagneticWrap } from './MagneticButton';
 import { PhotoUploadField, UploadedPhoto } from './PhotoUploadField';
+import { SplitWords } from './SplitWords';
 
 interface QuoteSectionProps {
   selectedService: ServiceOption;
@@ -8,6 +18,13 @@ interface QuoteSectionProps {
 }
 
 export function QuoteSection({ selectedService, onSelectService }: QuoteSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const formCardRef = useRef<HTMLDivElement | null>(null);
+  const formHeaderRef = useRef<HTMLDivElement | null>(null);
+  const rightHeadlineRef = useRef<HTMLHeadingElement | null>(null);
+  const rightCopyRef = useRef<HTMLDivElement | null>(null);
+  const checklistRef = useRef<HTMLDivElement | null>(null);
+
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -23,6 +40,70 @@ export function QuoteSection({ selectedService, onSelectService }: QuoteSectionP
   useEffect(() => {
     setService(selectedService);
   }, [selectedService]);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      if (!prefersReducedMotion() && formCardRef.current) {
+        gsap.fromTo(
+          formCardRef.current,
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: MOTION_EASE.editorial,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      animateClipReveal(formHeaderRef.current, {
+        trigger: section,
+        start: 'top 82%',
+        direction: 'left',
+        duration: 0.8,
+        delay: 0.12,
+        innerScale: 1,
+      });
+
+      animateSplitWords(rightHeadlineRef.current, {
+        trigger: section,
+        start: 'top 80%',
+        stagger: 0.045,
+        duration: 0.72,
+      });
+
+      if (rightCopyRef.current) {
+        animateStaggerGroup(rightCopyRef.current.querySelectorAll('.quote-fade-item'), {
+          trigger: section,
+          start: 'top 80%',
+          stagger: 0.1,
+          y: 18,
+          delay: 0.08,
+        });
+      }
+
+      if (checklistRef.current) {
+        animateStaggerGroup(checklistRef.current.querySelectorAll('.quote-check-item'), {
+          trigger: checklistRef.current,
+          start: 'top 85%',
+          stagger: 0.08,
+          x: -14,
+          y: 0,
+        });
+      }
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -46,13 +127,20 @@ export function QuoteSection({ selectedService, onSelectService }: QuoteSectionP
 
   return (
     <section
+      ref={sectionRef}
       id="quote"
       className="w-full bg-primary text-on-primary py-section-sm md:py-section-lg"
     >
       <div className="max-w-[1140px] mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
         {/* Left: White Quote Form Card */}
-        <div className="md:col-span-5 bg-surface text-on-surface border border-outline-variant rounded-none">
-          <div className="bg-accent text-on-accent px-gutter-lg py-gutter-md flex items-center gap-gutter-sm">
+        <div
+          ref={formCardRef}
+          className="md:col-span-5 bg-surface text-on-surface border border-outline-variant rounded-none"
+        >
+          <div
+            ref={formHeaderRef}
+            className="bg-accent text-on-accent px-gutter-lg py-gutter-md flex items-center gap-gutter-sm"
+          >
             <span className="material-symbols-outlined text-xl" aria-hidden="true">
               assignment
             </span>
@@ -166,7 +254,7 @@ export function QuoteSection({ selectedService, onSelectService }: QuoteSectionP
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center px-gutter-lg py-3 bg-accent text-on-accent hover:bg-accent-hover hover:text-on-accent-hover rounded-none uppercase transition-colors duration-state-change cursor-pointer"
+              className="btn-architectural w-full inline-flex items-center justify-center px-gutter-lg py-3 bg-accent text-on-accent hover:bg-accent-hover hover:text-on-accent-hover rounded-none uppercase cursor-pointer"
             >
               <span className="font-headline text-label-lg uppercase">
                 Request a Free Estimate
@@ -199,22 +287,30 @@ export function QuoteSection({ selectedService, onSelectService }: QuoteSectionP
         </div>
 
         {/* Right: Dark Panel */}
-        <div className="md:col-span-7 flex flex-col gap-gutter-lg md:pt-gutter-md">
+        <div ref={rightCopyRef} className="md:col-span-7 flex flex-col gap-gutter-lg md:pt-gutter-md">
           <div className="flex flex-col gap-gutter-sm">
-            <p className="font-body text-label-sm uppercase text-accent">Get a Free Quote</p>
-            <h2 className="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-primary text-balance">
-              Tell Us What Needs to Go
+            <p className="quote-fade-item font-body text-label-sm uppercase text-accent">
+              Get a Free Quote
+            </p>
+            <h2
+              ref={rightHeadlineRef}
+              className="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-primary text-balance"
+            >
+              <SplitWords text="Tell Us What Needs to Go" />
             </h2>
-            <p className="font-body text-body-md md:text-body-lg text-on-primary-deep text-pretty max-w-prose">
+            <p className="quote-fade-item font-body text-body-md md:text-body-lg text-on-primary-deep text-pretty max-w-prose">
               Whether it is a single bulky item, a full garage cleanout, or ongoing yard and
               snow care, Novaire Property Services gives you clear, upfront estimates for
               your Calgary property.
             </p>
           </div>
 
-          <div className="border border-primary-muted/30 bg-primary-deep p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
+          <div
+            ref={checklistRef}
+            className="border border-primary-muted/30 bg-primary-deep p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm"
+          >
             {QUOTE_CHECKLIST.map((point) => (
-              <div key={point} className="flex items-start gap-gutter-sm">
+              <div key={point} className="quote-check-item flex items-start gap-gutter-sm">
                 <span
                   className="material-symbols-outlined text-lg text-accent shrink-0 mt-0.5"
                   aria-hidden="true"
@@ -226,18 +322,20 @@ export function QuoteSection({ selectedService, onSelectService }: QuoteSectionP
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-md">
-            <a
-              href={CONTACT_INFO.phoneHref}
-              className="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 border border-on-primary text-on-primary hover:bg-accent hover:text-on-accent hover:border-accent rounded-none uppercase transition-colors duration-state-change whitespace-nowrap"
-            >
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                call
-              </span>
-              <span className="font-headline text-label-lg uppercase tabular-nums">
-                Call {CONTACT_INFO.phoneDisplay}
-              </span>
-            </a>
+          <div className="quote-fade-item flex flex-wrap items-center gap-gutter-md">
+            <MagneticWrap strength={5} className="w-full md:w-auto inline-block">
+              <a
+                href={CONTACT_INFO.phoneHref}
+                className="btn-architectural w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 border border-on-primary text-on-primary hover:bg-accent hover:text-on-accent hover:border-accent rounded-none uppercase whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                  call
+                </span>
+                <span className="font-headline text-label-lg uppercase tabular-nums">
+                  Call {CONTACT_INFO.phoneDisplay}
+                </span>
+              </a>
+            </MagneticWrap>
           </div>
         </div>
       </div>
