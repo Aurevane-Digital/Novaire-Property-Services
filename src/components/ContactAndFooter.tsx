@@ -183,6 +183,25 @@ export function ContactAndFooter() {
                   className="material-symbols-outlined text-xl text-accent-text mt-0.5"
                   aria-hidden="true"
                 >
+                  mail
+                </span>
+                <div className="min-w-0">
+                  <p className="font-body text-label-sm uppercase text-on-surface-variant">
+                    Email
+                  </p>
+                  <a
+                    href={CONTACT_INFO.emailHref}
+                    className="font-body text-title-md text-on-surface hover:text-accent-text transition-colors duration-state-change break-all"
+                  >
+                    {CONTACT_INFO.email}
+                  </a>
+                </div>
+              </div>
+              <div className="contact-reveal-item flex items-start gap-gutter-sm">
+                <span
+                  className="material-symbols-outlined text-xl text-accent-text mt-0.5"
+                  aria-hidden="true"
+                >
                   location_on
                 </span>
                 <div>
@@ -505,6 +524,12 @@ export function ContactAndFooter() {
               className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change tabular-nums"
             >
               {CONTACT_INFO.phoneDisplay}
+            </a>
+            <a
+              href={CONTACT_INFO.emailHref}
+              className="font-body text-body-sm text-on-primary-deep hover:text-accent transition-colors duration-state-change break-all"
+            >
+              {CONTACT_INFO.email}
             </a>
             <a
               href={NOVAIRE_MAPS_URL}

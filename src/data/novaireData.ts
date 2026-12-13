@@ -8,6 +8,8 @@ export const CONTACT_INFO = {
   phoneDisplay: '+1 (403) 923-8699',
   phoneHref: 'tel:+14039238699',
   smsHref: 'sms:+14039238699',
+  email: 'novairepropertyservices@gmail.com',
+  emailHref: 'mailto:novairepropertyservices@gmail.com',
   instagramUrl: 'https://www.instagram.com/novairepropertyservices/',
   instagramHandle: '@novairepropertyservices',
   facebookUrl: 'https://www.facebook.com/people/Novaire-Property-Services/61593654964817/',
