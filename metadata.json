@@ -1,0 +1,6 @@
+{
+  "name": "Novaire Property Services",
+  "description": "Calgary junk removal, landscaping, lawn mowing, and winter property care memberships for residential and commercial properties.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
