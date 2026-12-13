@@ -51,7 +51,11 @@ export function ProofAndFaq() {
                   >
                     <div className="flex flex-col gap-gutter-sm">
                       <div className="flex items-center justify-between gap-gutter-sm">
-                        <div className="flex items-center gap-0.5 text-accent" aria-label="5 out of 5 stars">
+                        <div
+                          role="img"
+                          aria-label="5 out of 5 stars"
+                          className="flex items-center gap-0.5 text-accent"
+                        >
                           {[0, 1, 2, 3, 4].map((starIdx) => (
                             <span
                               key={starIdx}
