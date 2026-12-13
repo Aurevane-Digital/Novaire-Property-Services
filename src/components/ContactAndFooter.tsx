@@ -452,17 +452,30 @@ export function ContactAndFooter() {
         </div>
       </footer>
 
-      {/* MOBILE PINNED BOTTOM CALL BUTTON */}
-      <div className="fixed bottom-0 inset-x-0 z-50 bg-primary border-t border-accent p-2 md:hidden">
-        <a
-          href={CONTACT_INFO.phoneHref}
-          className="w-full py-3 bg-accent text-on-accent flex items-center justify-center gap-gutter-sm rounded-none font-headline text-label-lg uppercase whitespace-nowrap tabular-nums"
-        >
-          <span className="material-symbols-outlined text-lg" aria-hidden="true">
-            call
-          </span>
-          <span>Call {CONTACT_INFO.phoneDisplay}</span>
-        </a>
+      {/* MOBILE PINNED BOTTOM CALL & TEXT BAR */}
+      <div className="fixed bottom-0 inset-x-0 z-50 bg-primary-deep border-t border-accent p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
+        <div className="grid grid-cols-2 gap-2">
+          <a
+            href={CONTACT_INFO.phoneHref}
+            aria-label={`Call Novaire Property Services at ${CONTACT_INFO.phoneDisplay}`}
+            className="w-full py-3 px-2 bg-accent text-on-accent hover:bg-accent-hover flex items-center justify-center gap-gutter-xs rounded-none font-headline text-label-lg uppercase whitespace-nowrap transition-colors duration-state-change"
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">
+              call
+            </span>
+            <span>Call Now</span>
+          </a>
+          <a
+            href={CONTACT_INFO.smsHref}
+            aria-label={`Text Novaire Property Services at ${CONTACT_INFO.phoneDisplay}`}
+            className="w-full py-3 px-2 bg-primary border border-accent text-on-primary hover:bg-accent hover:text-on-accent flex items-center justify-center gap-gutter-xs rounded-none font-headline text-label-lg uppercase whitespace-nowrap transition-colors duration-state-change"
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">
+              sms
+            </span>
+            <span>Text Us</span>
+          </a>
+        </div>
       </div>
     </>
   );

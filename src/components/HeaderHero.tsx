@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CONTACT_INFO, IMAGES, NAV_LINKS } from '../data/novaireData';
+import { BackgroundVideo } from './BackgroundVideo';
 
 export function HeaderHero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -15,47 +15,16 @@ export function HeaderHero() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-
-    videoEl.muted = true;
-    videoEl.defaultMuted = true;
-    const playPromise = videoEl.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Autoplay may be deferred by browser power-saving policies; poster remains visible.
-      });
-    }
-  }, []);
-
-  const handleTimeUpdate = () => {
-    const videoEl = videoRef.current;
-    if (videoEl && videoEl.currentTime >= 10) {
-      videoEl.currentTime = 0;
-    }
-  };
-
   return (
     <header
       id="home"
-      className="relative w-full min-h-[420px] md:min-h-[540px] flex flex-col justify-center bg-neutral-950 overflow-hidden pt-16 md:pt-20"
+      className="relative w-full min-h-[420px] md:min-h-[540px] flex flex-col justify-center bg-neutral-950 overflow-hidden pt-16 md:pt-20 [contain:layout_paint]"
     >
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        disableRemotePlayback
+      <BackgroundVideo
+        src="/assets/hero-showcase-10s.mp4"
         poster="/assets/hero-showcase-poster.jpg"
-        onTimeUpdate={handleTimeUpdate}
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover transform-gpu will-change-transform pointer-events-none"
-      >
-        <source src="/assets/hero-showcase-10s.mp4" type="video/mp4" />
-      </video>
+        preload="auto"
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-black/30 pointer-events-none"
@@ -66,7 +35,7 @@ export function HeaderHero() {
         aria-label="Primary Navigation"
         className={`fixed top-0 inset-x-0 z-40 w-full transition-colors duration-200 ${
           isScrolled || mobileMenuOpen
-            ? 'bg-primary-deep/75 backdrop-blur-md shadow-md'
+            ? 'bg-primary-deep/90 md:bg-primary-deep/75 md:backdrop-blur-md shadow-md'
             : 'bg-transparent'
         }`}
       >

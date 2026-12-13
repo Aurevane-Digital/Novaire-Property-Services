@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
 import { ServiceOption, SERVICES } from '../data/novaireData';
+import { BackgroundVideo } from './BackgroundVideo';
 import { ResilientImage } from './ResilientImage';
 
 interface ServicesAndBannerProps {
@@ -7,29 +7,6 @@ interface ServicesAndBannerProps {
 }
 
 export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
-  const bannerVideoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    const videoEl = bannerVideoRef.current;
-    if (!videoEl) return;
-
-    videoEl.muted = true;
-    videoEl.defaultMuted = true;
-    const playPromise = videoEl.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Autoplay may be deferred by browser power-saving policies; poster remains visible.
-      });
-    }
-  }, []);
-
-  const handleTimeUpdate = () => {
-    const videoEl = bannerVideoRef.current;
-    if (videoEl && videoEl.currentTime >= 10) {
-      videoEl.currentTime = 0;
-    }
-  };
-
   const handleQuoteClick = (service: ServiceOption) => {
     onSelectService(service);
     document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
@@ -102,22 +79,12 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
       </section>
 
       {/* 8. FULL-WIDTH VIDEO BANNER: "JUNK GONE. SPACE BACK." */}
-      <section className="relative w-full py-section-sm md:py-section-lg bg-neutral-950 overflow-hidden">
-        <video
-          ref={bannerVideoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          disableRemotePlayback
+      <section className="relative w-full py-section-sm md:py-section-lg bg-neutral-950 overflow-hidden [contain:layout_paint]">
+        <BackgroundVideo
+          src="/assets/hero-showcase-10s.mp4"
           poster="/assets/hero-showcase-poster.jpg"
-          onTimeUpdate={handleTimeUpdate}
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover transform-gpu will-change-transform pointer-events-none"
-        >
-          <source src="/assets/hero-showcase-10s.mp4" type="video/mp4" />
-        </video>
+          preload="metadata"
+        />
         <div className="absolute inset-0 bg-black/45 pointer-events-none" aria-hidden="true" />
         <div className="relative z-10 max-w-[1140px] mx-auto px-page-margin py-gutter-lg md:py-gutter-xl flex flex-col items-center text-center gap-gutter-md">
           <h2 className="font-headline text-display-xl-mobile md:text-display-xl uppercase text-on-primary leading-none">
