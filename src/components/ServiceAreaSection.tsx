@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   HAUL_ITEMS,
-  IMAGES,
+  NOVAIRE_MAPS_EMBED_URLS,
   NOVAIRE_MAPS_URL,
   SERVICE_AREA_DETAILS,
 } from '../data/novaireData';
@@ -14,15 +14,34 @@ import {
   prefersReducedMotion,
 } from '../motion/gsapConfig';
 import type { AreaKey } from './InteractiveServiceMap';
-import { ResilientImage } from './ResilientImage';
 import { SplitWords } from './SplitWords';
 
 const InteractiveServiceMap = lazy(() => import('./InteractiveServiceMap'));
-const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+const MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim();
+
+function EmbeddedGoogleMap({ selectedArea }: { selectedArea: AreaKey }) {
+  return (
+    <iframe
+      title="Novaire Property Services Google Map"
+      src={NOVAIRE_MAPS_EMBED_URLS[selectedArea]}
+      className="w-full h-full border-0"
+      allowFullScreen
+      referrerPolicy="no-referrer-when-downgrade"
+    />
+  );
+}
 
 export function ServiceAreaSection() {
   const [selectedArea, setSelectedArea] = useState<AreaKey>('calgary');
   const [shouldMountMap, setShouldMountMap] = useState(false);
+  const [useEmbedFallback, setUseEmbedFallback] = useState(
+    () =>
+      !MAPS_API_KEY ||
+      Boolean(
+        typeof window !== 'undefined' &&
+          (window as unknown as { __gmpMapFallback?: boolean }).__gmpMapFallback
+      )
+  );
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
@@ -31,7 +50,12 @@ export function ServiceAreaSection() {
   const areaDetailRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!MAPS_API_KEY) return;
+    const onFallback = () => setUseEmbedFallback(true);
+    window.addEventListener('gmp-map-fallback', onFallback);
+    return () => window.removeEventListener('gmp-map-fallback', onFallback);
+  }, []);
+
+  useEffect(() => {
     const section = sectionRef.current;
     if (!section || typeof IntersectionObserver === 'undefined') {
       setShouldMountMap(true);
@@ -45,7 +69,7 @@ export function ServiceAreaSection() {
           observer.disconnect();
         }
       },
-      { rootMargin: '500px 0px', threshold: 0 }
+      { rootMargin: '600px 0px', threshold: 0 }
     );
 
     observer.observe(section);
@@ -143,38 +167,32 @@ export function ServiceAreaSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-stretch">
-          {/* Interactive Google Map Left */}
+          {/* Interactive Google Map Left (explicit absolute fill to prevent 0px flex height collapse) */}
           <div
             ref={mapRevealRef}
             className="md:col-span-6 flex flex-col border border-outline-variant bg-surface"
           >
-            <div className="flex-1 min-h-[300px] md:min-h-[380px] h-[340px] md:h-auto relative overflow-hidden bg-surface-cream">
-              {MAPS_API_KEY && shouldMountMap ? (
-                <Suspense
-                  fallback={
-                    <ResilientImage
-                      src={IMAGES.calgaryServiceMap}
-                      alt="Map of Calgary and nearby service communities"
-                      className="w-full h-full object-cover"
-                      fallbackLabel="Calgary Service Map"
-                      fallbackIcon="map"
-                    />
-                  }
-                >
-                  <InteractiveServiceMap
-                    apiKey={MAPS_API_KEY}
-                    selectedArea={selectedArea}
-                  />
-                </Suspense>
-              ) : (
-                <ResilientImage
-                  src={IMAGES.calgaryServiceMap}
-                  alt="Map of Calgary and nearby service communities"
-                  className="w-full h-full object-cover"
-                  fallbackLabel="Calgary Service Map"
-                  fallbackIcon="map"
-                />
-              )}
+            <div className="relative w-full min-h-[340px] md:min-h-[420px] flex-1 overflow-hidden bg-surface-cream">
+              <div className="absolute inset-0 w-full h-full">
+                {shouldMountMap ? (
+                  MAPS_API_KEY && !useEmbedFallback ? (
+                    <Suspense fallback={<EmbeddedGoogleMap selectedArea={selectedArea} />}>
+                      <InteractiveServiceMap
+                        apiKey={MAPS_API_KEY}
+                        selectedArea={selectedArea}
+                      />
+                    </Suspense>
+                  ) : (
+                    <EmbeddedGoogleMap selectedArea={selectedArea} />
+                  )
+                ) : (
+                  <div className="w-full h-full bg-surface-cream flex items-center justify-center">
+                    <span className="font-body text-label-sm uppercase text-on-surface-variant">
+                      Loading Calgary Service Map...
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
             <div className="bg-primary text-on-primary px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
               <span className="font-body text-label-sm uppercase">

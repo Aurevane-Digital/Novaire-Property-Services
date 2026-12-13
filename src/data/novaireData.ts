@@ -32,6 +32,13 @@ export const SERVICE_AREA_VIEWPORTS = {
   },
 };
 
+export const NOVAIRE_MAPS_EMBED_URLS = {
+  calgary:
+    'https://www.google.com/maps/embed?origin=mfe&pb=!1m12!1m8!1m3!1d160652.34699740214!2d-114.1485956!3d51.0125833!3m2!1i1024!2i768!4f13.1!2m1!1sNovaire+Property+Services,+Calgary,+AB!6i11',
+  nearby:
+    'https://www.google.com/maps/embed?origin=mfe&pb=!1m12!1m8!1m3!1d642164.26537596365!2d-114.0719!3d51.0447!3m2!1i1024!2i768!4f13.1!2m1!1sNovaire+Property+Services,+Calgary,+AB!6i9',
+};
+
 export const IMAGES = {
   heroProperty:
     'https://lh3.googleusercontent.com/aida/ALJJyrBNNuPeCGoIfJByR_f5PQJLzCpj0hacYopepGT89lZPf24TskGhM_McJtWIAvkThl1zOUwiBms7j4G_8-LPLPWCZiBxhK-20mDktzjRWhS4cHbQKoMBs7umK6JwemSu2_4LAnjT8Gq1pEI2zlPzKgD-OleF5mLZklK89AoWsbVc7wb6x9UDImIJmPyLq0nBlHAUAXWZCWvBR75UT-HjFMjOFGT0C9vYei-v4TuutEllrvpa6F_uTdUCGm6i9yQaCw',
