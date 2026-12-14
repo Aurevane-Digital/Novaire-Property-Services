@@ -209,7 +209,7 @@ export function QuoteSection({ selectedService, onSelectService }: QuoteSectionP
                   setPhone(e.target.value);
                   if (submittedInfo) setSubmittedInfo(null);
                 }}
-                placeholder={CONTACT_INFO.phoneDisplay}
+                placeholder="Your phone number"
                 className="w-full px-3 py-2.5 bg-surface-cream border border-outline-variant text-on-surface placeholder-on-surface-variant rounded-none font-body text-body-md focus:border-primary focus:outline-none focus:ring-0"
               />
             </label>

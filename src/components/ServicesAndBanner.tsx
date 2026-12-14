@@ -196,6 +196,10 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
             ))}
           </div>
 
+          <p className="font-body text-body-sm text-on-surface-variant text-center -mt-gutter-sm">
+            Example imagery
+          </p>
+
           <MagneticWrap strength={5}>
             <a
               href="#quote"

@@ -268,13 +268,13 @@ export function HeaderHero() {
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-[1140px] mx-auto px-page-margin py-3 md:py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div className="max-w-[1140px] mx-auto px-page-margin py-2 md:py-3 flex items-center justify-between gap-gutter-lg">
           <a href="#home" className="hero-nav-item flex items-center shrink-0">
             <img
               src={IMAGES.logoWhite}
               alt="Novaire Property Services"
               referrerPolicy="no-referrer"
-              className="h-8 md:h-10 w-auto object-contain mix-blend-screen"
+              className="h-11 md:h-14 w-auto object-contain mix-blend-screen"
             />
           </a>
 
@@ -398,7 +398,7 @@ export function HeaderHero() {
               src={IMAGES.logoWhite}
               alt="Novaire Property Services"
               referrerPolicy="no-referrer"
-              className="h-32 md:h-44 w-auto object-contain mix-blend-screen"
+              className="h-40 md:h-56 w-auto object-contain mix-blend-screen"
             />
             <h1 className="sr-only">Novaire Property Services</h1>
           </div>

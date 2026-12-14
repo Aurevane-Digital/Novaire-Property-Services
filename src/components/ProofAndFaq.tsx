@@ -223,13 +223,15 @@ export function ProofAndFaq() {
                           className="flex items-center gap-0.5 text-accent"
                         >
                           {[0, 1, 2, 3, 4].map((starIdx) => (
-                            <span
+                            <svg
                               key={starIdx}
-                              className="material-symbols-outlined text-base"
+                              viewBox="0 0 24 24"
+                              fill="currentColor"
+                              className="w-4 h-4"
                               aria-hidden="true"
                             >
-                              star
-                            </span>
+                              <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
                           ))}
                         </div>
                         <span className="font-body text-label-sm uppercase text-on-surface-variant">
@@ -247,7 +249,7 @@ export function ProofAndFaq() {
                           {review.name}
                         </p>
                         <p className="font-body text-body-sm text-on-surface-variant">
-                          Google Review · {review.timeframe}
+                          Google Review
                         </p>
                       </div>
                       <span
@@ -290,7 +292,7 @@ export function ProofAndFaq() {
               </span>
             </h2>
             <p className="job-fade-item font-body text-body-sm text-on-surface-variant">
-              Recent cleanouts and property care across Calgary ·{' '}
+              Property care across Calgary ·{' '}
               <a
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
@@ -347,6 +349,10 @@ export function ProofAndFaq() {
               </a>
             </div>
           </div>
+
+          <p className="font-body text-body-sm text-on-surface-variant text-center -mt-gutter-sm">
+            Example imagery
+          </p>
         </div>
       </section>
 

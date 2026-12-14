@@ -150,7 +150,7 @@ export function ContactAndFooter() {
                 ref={contactHeadingRef}
                 className="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface"
               >
-                <SplitWords text="Or Send The Form." />
+                <SplitWords text="Get Your Free Quote." />
               </h2>
               <p className="contact-reveal-item font-body text-body-md text-on-surface-variant">
                 Reach out directly to schedule a free estimate in Calgary or nearby
@@ -290,7 +290,7 @@ export function ContactAndFooter() {
                       setPhone(e.target.value);
                       if (submittedInfo) setSubmittedInfo(null);
                     }}
-                    placeholder={CONTACT_INFO.phoneDisplay}
+                    placeholder="Your phone number"
                     className="w-full px-3 py-2.5 bg-surface border border-outline-variant text-on-surface placeholder-on-surface-variant rounded-none font-body text-body-md focus:border-primary focus:outline-none focus:ring-0"
                   />
                 </label>

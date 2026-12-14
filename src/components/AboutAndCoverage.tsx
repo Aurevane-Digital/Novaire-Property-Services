@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { CORE_HIGHLIGHTS, COVERAGE_CARDS, IMAGES } from '../data/novaireData';
+import { COVERAGE_CARDS, IMAGES } from '../data/novaireData';
 import {
   animateClipReveal,
   animateSplitWords,
@@ -18,12 +18,10 @@ export function AboutAndCoverage() {
   const aboutPhotoFrameRef = useRef<HTMLDivElement | null>(null);
   const aboutPhotoParallaxRef = useRef<HTMLDivElement | null>(null);
   const coverageSectionRef = useRef<HTMLElement | null>(null);
-  const highlightsSectionRef = useRef<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
     const aboutEl = aboutSectionRef.current;
     const coverageEl = coverageSectionRef.current;
-    const highlightsEl = highlightsSectionRef.current;
 
     const ctx = gsap.context(() => {
       if (aboutEl) {
@@ -78,15 +76,6 @@ export function AboutAndCoverage() {
           start: 'top 84%',
           stagger: 0.12,
           y: 34,
-        });
-      }
-
-      if (highlightsEl) {
-        animateStaggerGroup(highlightsEl.querySelectorAll('.highlight-item'), {
-          trigger: highlightsEl,
-          start: 'top 86%',
-          stagger: 0.11,
-          y: 26,
         });
       }
     });
@@ -228,29 +217,6 @@ export function AboutAndCoverage() {
                 </span>
               </a>
             </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. DARK BAND WITH THREE LARGE HIGHLIGHTS */}
-      <section
-        ref={highlightsSectionRef}
-        aria-label="Core Highlights"
-        className="w-full bg-primary text-on-primary py-section-sm"
-      >
-        <div className="max-w-[1140px] mx-auto px-page-margin grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-primary-muted/25 text-center">
-          {CORE_HIGHLIGHTS.map((item) => (
-            <div
-              key={item.title}
-              className="highlight-item px-gutter-lg py-gutter-md md:py-gutter-sm flex flex-col items-center gap-gutter-xs"
-            >
-              <span className="font-headline text-display-lg-mobile md:text-display-lg uppercase text-accent">
-                {item.title}
-              </span>
-              <span className="font-body text-body-sm text-on-primary-deep">
-                {item.subtitle}
-              </span>
-            </div>
           ))}
         </div>
       </section>
