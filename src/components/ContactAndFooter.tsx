@@ -1,5 +1,5 @@
 import { FormEvent, useLayoutEffect, useRef, useState } from 'react';
-import { CONTACT_INFO, IMAGES, NOVAIRE_MAPS_URL, ServiceOption } from '../data/novaireData';
+import { CONTACT_INFO, NOVAIRE_MAPS_URL, ServiceOption } from '../data/novaireData';
 import {
   animateSplitWords,
   animateStaggerGroup,
@@ -8,6 +8,7 @@ import {
   prefersReducedMotion,
 } from '../motion/gsapConfig';
 import { MagneticWrap } from './MagneticButton';
+import { NovaireLogo } from './NovaireLogo';
 import { PhotoUploadField, UploadedPhoto } from './PhotoUploadField';
 import { FacebookLogo, InstagramLogo } from './SocialIcons';
 import { SplitWords } from './SplitWords';
@@ -443,12 +444,7 @@ export function ContactAndFooter() {
           className="max-w-[1140px] mx-auto px-page-margin grid grid-cols-2 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl pb-gutter-xl border-b border-primary-muted/20"
         >
           <div className="footer-col col-span-2 md:col-span-4 flex flex-col gap-gutter-sm">
-            <img
-              src={IMAGES.logoWhite}
-              alt="Novaire Property Services"
-              referrerPolicy="no-referrer"
-              className="h-12 md:h-14 w-auto object-contain mix-blend-screen self-start"
-            />
+            <NovaireLogo variant="compact" className="h-12 md:h-14 w-auto self-start" />
             <p className="font-body text-body-sm text-primary-muted">
               Calgary junk removal, landscaping, lawn mowing, and winter memberships for
               residential and commercial properties.

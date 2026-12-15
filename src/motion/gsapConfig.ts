@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
+  gsap.config({ force3D: true });
   ScrollTrigger.config({
     ignoreMobileResize: true,
     limitCallbacks: true,
@@ -17,10 +18,10 @@ export const MOTION_EASE = {
 } as const;
 
 export const MOTION_DURATION = {
-  fast: 0.45,
-  medium: 0.75,
-  slow: 1.05,
-  curtain: 1.15,
+  fast: 0.42,
+  medium: 0.72,
+  slow: 0.95,
+  curtain: 1.05,
 } as const;
 
 export function prefersReducedMotion(): boolean {
@@ -42,10 +43,10 @@ export function animateSplitWords(
   {
     trigger,
     start = 'top 86%',
-    stagger = 0.042,
-    duration = 0.72,
+    stagger = 0.038,
+    duration = 0.68,
     delay = 0,
-    yPercent = 115,
+    yPercent = 110,
   }: SplitRevealOptions = {}
 ) {
   if (!scope) return null;
@@ -67,7 +68,8 @@ export function animateSplitWords(
       delay,
       stagger,
       ease: MOTION_EASE.editorial,
-      clearProps: 'willChange',
+      force3D: true,
+      clearProps: 'transform,opacity,willChange',
       scrollTrigger: trigger
         ? {
             trigger,
@@ -92,9 +94,9 @@ export function animateClipReveal(
   frame: HTMLElement | null,
   {
     trigger,
-    start = 'top 84%',
+    start = 'top 85%',
     direction = 'up',
-    duration = 1.05,
+    duration = 0.95,
     delay = 0,
     innerScale = 1.1,
   }: ClipRevealOptions = {}
@@ -104,8 +106,8 @@ export function animateClipReveal(
   const media = frame.querySelector<HTMLElement>('img, video, .clip-media');
 
   if (prefersReducedMotion()) {
-    gsap.set(frame, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 });
-    if (media) gsap.set(media, { scale: 1 });
+    gsap.set(frame, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, clearProps: 'clipPath,opacity' });
+    if (media) gsap.set(media, { scale: 1, clearProps: 'transform' });
     return null;
   }
 
@@ -113,7 +115,7 @@ export function animateClipReveal(
     up: 'inset(100% 0% 0% 0%)',
     left: 'inset(0% 100% 0% 0%)',
     right: 'inset(0% 0% 0% 100%)',
-    center: 'inset(12% 12% 12% 12%)',
+    center: 'inset(10% 10% 10% 10%)',
   };
 
   const tl = gsap.timeline({
@@ -129,25 +131,28 @@ export function animateClipReveal(
 
   tl.fromTo(
     frame,
-    { clipPath: fromClipMap[direction], opacity: 0.85 },
+    { clipPath: fromClipMap[direction], opacity: 0.9 },
     {
       clipPath: 'inset(0% 0% 0% 0%)',
       opacity: 1,
       duration,
       ease: MOTION_EASE.curtain,
-      clearProps: 'clipPath',
+      force3D: true,
+      clearProps: 'clipPath,opacity,willChange',
     },
     0
   );
 
-  if (media) {
+  if (media && innerScale !== 1) {
     tl.fromTo(
       media,
       { scale: innerScale },
       {
         scale: 1,
-        duration: duration + 0.25,
+        duration: duration + 0.2,
         ease: MOTION_EASE.editorial,
+        force3D: true,
+        clearProps: 'transform',
       },
       0
     );
@@ -170,10 +175,10 @@ export function animateStaggerGroup(
   targets: gsap.TweenTarget,
   {
     trigger,
-    start = 'top 85%',
-    stagger = 0.1,
-    duration = 0.72,
-    y = 28,
+    start = 'top 86%',
+    stagger = 0.09,
+    duration = 0.68,
+    y = 26,
     x = 0,
     delay = 0,
   }: StaggerGroupOptions
@@ -194,6 +199,7 @@ export function animateStaggerGroup(
       delay,
       stagger,
       ease: MOTION_EASE.editorial,
+      force3D: true,
       clearProps: 'transform,opacity',
       scrollTrigger: {
         trigger,

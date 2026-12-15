@@ -20,7 +20,6 @@ export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
       IMAGES.serviceLawnMowing,
       IMAGES.serviceWinterMemberships,
       IMAGES.aboutCrewHauling,
-      IMAGES.calgaryServiceMap,
       IMAGES.junkGarageBefore,
       IMAGES.junkGarageAfter,
       IMAGES.junkYardBefore,
@@ -104,7 +103,7 @@ export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
                       type="button"
                       tabIndex={dupIdx === 1 || copyIdx > 0 ? -1 : 0}
                       onClick={() => handleItemClick(item.service)}
-                      className="group flex items-center gap-gutter-xs text-on-surface hover:text-accent-text transition-all duration-state-change hover:-translate-y-0.5 shrink-0 cursor-pointer"
+                      className="group flex items-center gap-gutter-xs text-on-surface hover:text-accent-text transition-[color,transform] duration-state-change hover:-translate-y-0.5 shrink-0 cursor-pointer"
                     >
                       <span
                         className="material-symbols-outlined text-lg text-accent-text"

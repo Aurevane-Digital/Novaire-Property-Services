@@ -14,14 +14,45 @@ interface BeforeAfterSliderProps {
 }
 
 export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderProps) {
-  const [position, setPosition] = useState<number>(50);
   const [isDragging, setIsDragging] = useState(false);
+  const [hideBeforeLabel, setHideBeforeLabel] = useState(false);
+  const [hideAfterLabel, setHideAfterLabel] = useState(false);
 
   const cardRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
+  const beforeLayerRef = useRef<HTMLDivElement | null>(null);
+  const dividerRef = useRef<HTMLDivElement | null>(null);
+  const handleRef = useRef<HTMLDivElement | null>(null);
+
   const hasInteractedRef = useRef(false);
   const activeTweenRef = useRef<gsap.core.Tween | null>(null);
+  const positionRef = useRef(50);
   const tweenProxyRef = useRef({ val: 50 });
+  const hideStateRef = useRef({ before: false, after: false });
+
+  const applyPosition = useCallback((pct: number) => {
+    positionRef.current = pct;
+    if (beforeLayerRef.current) {
+      beforeLayerRef.current.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    }
+    if (dividerRef.current) {
+      dividerRef.current.style.left = `${pct}%`;
+    }
+    if (handleRef.current) {
+      handleRef.current.setAttribute('aria-valuenow', String(Math.round(pct)));
+    }
+
+    const nextHideBefore = pct < 16;
+    const nextHideAfter = pct > 84;
+    if (nextHideBefore !== hideStateRef.current.before) {
+      hideStateRef.current.before = nextHideBefore;
+      setHideBeforeLabel(nextHideBefore);
+    }
+    if (nextHideAfter !== hideStateRef.current.after) {
+      hideStateRef.current.after = nextHideAfter;
+      setHideAfterLabel(nextHideAfter);
+    }
+  }, []);
 
   const stopActiveTween = useCallback(() => {
     if (activeTweenRef.current) {
@@ -30,16 +61,19 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
     }
   }, []);
 
-  const updateFromClientX = useCallback((clientX: number) => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const rect = frame.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    const clamped = Math.min(98, Math.max(2, pct));
-    tweenProxyRef.current.val = clamped;
-    setPosition(clamped);
-  }, []);
+  const updateFromClientX = useCallback(
+    (clientX: number) => {
+      const frame = frameRef.current;
+      if (!frame) return;
+      const rect = frame.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      const clamped = Math.min(98, Math.max(2, pct));
+      tweenProxyRef.current.val = clamped;
+      applyPosition(clamped);
+    },
+    [applyPosition]
+  );
 
   const animateToPosition = useCallback(
     (target: number) => {
@@ -48,23 +82,23 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
 
       if (prefersReducedMotion()) {
         tweenProxyRef.current.val = target;
-        setPosition(target);
+        applyPosition(target);
         return;
       }
 
       activeTweenRef.current = gsap.to(tweenProxyRef.current, {
         val: target,
-        duration: 0.45,
+        duration: 0.4,
         ease: MOTION_EASE.editorial,
         onUpdate: () => {
-          setPosition(tweenProxyRef.current.val);
+          applyPosition(tweenProxyRef.current.val);
         },
         onComplete: () => {
           activeTweenRef.current = null;
         },
       });
     },
-    [stopActiveTween]
+    [applyPosition, stopActiveTween]
   );
 
   useLayoutEffect(() => {
@@ -83,17 +117,17 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
       });
 
       if (!prefersReducedMotion()) {
-        tweenProxyRef.current.val = 76;
-        setPosition(76);
+        tweenProxyRef.current.val = 74;
+        applyPosition(74);
 
         activeTweenRef.current = gsap.to(tweenProxyRef.current, {
           val: 50,
-          duration: 1.05,
-          delay: 0.2 + introDelay,
+          duration: 0.85,
+          delay: 0.15 + introDelay,
           ease: MOTION_EASE.editorial,
           scrollTrigger: {
             trigger: card,
-            start: 'top 80%',
+            start: 'top 82%',
             once: true,
           },
           onStart: () => {
@@ -103,7 +137,7 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
           },
           onUpdate: () => {
             if (!hasInteractedRef.current) {
-              setPosition(tweenProxyRef.current.val);
+              applyPosition(tweenProxyRef.current.val);
             }
           },
           onComplete: () => {
@@ -117,7 +151,7 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
       stopActiveTween();
       ctx.revert();
     };
-  }, [introDelay, stopActiveTween]);
+  }, [applyPosition, introDelay, stopActiveTween]);
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -145,8 +179,9 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     let next: number | null = null;
-    if (e.key === 'ArrowLeft') next = Math.max(2, position - 5);
-    else if (e.key === 'ArrowRight') next = Math.min(98, position + 5);
+    const current = positionRef.current;
+    if (e.key === 'ArrowLeft') next = Math.max(2, current - 5);
+    else if (e.key === 'ArrowRight') next = Math.min(98, current + 5);
     else if (e.key === 'Home') next = 2;
     else if (e.key === 'End') next = 98;
 
@@ -155,7 +190,7 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
       hasInteractedRef.current = true;
       stopActiveTween();
       tweenProxyRef.current.val = next;
-      setPosition(next);
+      applyPosition(next);
     }
   };
 
@@ -167,7 +202,7 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative aspect-[4/3] w-full overflow-hidden border border-outline-variant bg-surface-cream select-none cursor-ew-resize touch-pan-y"
+        className="relative aspect-[4/3] w-full overflow-hidden border border-outline-variant bg-surface-cream select-none cursor-ew-resize touch-pan-y [contain:layout_paint]"
       >
         <div className="clip-media absolute inset-0">
           {/* Base Layer: AFTER */}
@@ -185,8 +220,9 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
 
           {/* Overlaid Clipped Layer: BEFORE */}
           <div
+            ref={beforeLayerRef}
             className="absolute inset-0 pointer-events-none"
-            style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+            style={{ clipPath: 'inset(0 50% 0 0)' }}
           >
             <ResilientImage
               src={item.beforeImage}
@@ -209,7 +245,7 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
           type="button"
           onClick={() => animateToPosition(94)}
           className={`absolute bottom-3 left-3.5 z-20 font-body text-label-sm uppercase text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] cursor-pointer transition-opacity duration-150 hover:text-white ${
-            position < 16 ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            hideBeforeLabel ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
         >
           Before
@@ -219,7 +255,7 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
           type="button"
           onClick={() => animateToPosition(6)}
           className={`absolute bottom-3 right-3.5 z-20 font-body text-label-sm uppercase text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] cursor-pointer transition-opacity duration-150 hover:text-white ${
-            position > 84 ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            hideAfterLabel ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
         >
           After
@@ -227,17 +263,19 @@ export function BeforeAfterSlider({ item, introDelay = 0 }: BeforeAfterSliderPro
 
         {/* Minimal hairline divider & clean matte circular grabber */}
         <div
+          ref={dividerRef}
           className="absolute inset-y-0 z-10 pointer-events-none"
-          style={{ left: `${position}%` }}
+          style={{ left: '50%' }}
         >
           <div className="w-px h-full -translate-x-1/2 bg-white/95 shadow-[0_0_6px_rgba(0,0,0,0.35)]" />
           <div
+            ref={handleRef}
             role="slider"
             tabIndex={0}
             aria-label={`${item.title} before and after comparison slider`}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-valuenow={Math.round(position)}
+            aria-valuenow={50}
             onKeyDown={handleKeyDown}
             className={`pointer-events-auto absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white text-primary border border-black/15 flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.28)] touch-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-transform duration-150 ${
               isDragging ? 'scale-105' : 'hover:scale-105'

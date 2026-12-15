@@ -27,26 +27,26 @@ export function AboutAndCoverage() {
       if (aboutEl) {
         animateSplitWords(aboutHeadlineRef.current, {
           trigger: aboutEl,
-          start: 'top 82%',
-          stagger: 0.045,
+          start: 'top 84%',
+          stagger: 0.04,
         });
 
         if (aboutCopyRef.current) {
           animateStaggerGroup(aboutCopyRef.current.querySelectorAll('.about-reveal-item'), {
             trigger: aboutEl,
-            start: 'top 80%',
-            stagger: 0.085,
-            y: 20,
-            delay: 0.08,
+            start: 'top 82%',
+            stagger: 0.075,
+            y: 18,
+            delay: 0.06,
           });
         }
 
         animateClipReveal(aboutPhotoFrameRef.current, {
           trigger: aboutEl,
-          start: 'top 82%',
+          start: 'top 84%',
           direction: 'up',
-          duration: 1.05,
-          innerScale: 1.12,
+          duration: 0.95,
+          innerScale: 1.1,
         });
 
         if (!prefersReducedMotion() && aboutPhotoParallaxRef.current) {
@@ -58,11 +58,12 @@ export function AboutAndCoverage() {
               {
                 yPercent: 5,
                 ease: 'none',
+                force3D: true,
                 scrollTrigger: {
                   trigger: aboutPhotoFrameRef.current,
                   start: 'top bottom',
                   end: 'bottom top',
-                  scrub: 0.6,
+                  scrub: 0.25,
                 },
               }
             );
@@ -73,9 +74,9 @@ export function AboutAndCoverage() {
       if (coverageEl) {
         animateStaggerGroup(coverageEl.querySelectorAll('.coverage-card'), {
           trigger: coverageEl,
-          start: 'top 84%',
-          stagger: 0.12,
-          y: 34,
+          start: 'top 85%',
+          stagger: 0.1,
+          y: 28,
         });
       }
     });
@@ -158,9 +159,9 @@ export function AboutAndCoverage() {
           <div className="md:col-span-6">
             <div
               ref={aboutPhotoFrameRef}
-              className="aspect-[4/3] w-full overflow-hidden border border-outline-variant bg-surface-cream"
+              className="aspect-[4/3] w-full overflow-hidden border border-outline-variant bg-surface-cream [contain:layout_paint]"
             >
-              <div ref={aboutPhotoParallaxRef} className="w-full h-full will-change-transform">
+              <div ref={aboutPhotoParallaxRef} className="w-full h-full">
                 <ResilientImage
                   src={IMAGES.aboutCrewHauling}
                   alt="Novaire crew loading unwanted furniture and boxes from a Calgary garage"

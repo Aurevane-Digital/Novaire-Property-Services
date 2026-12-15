@@ -170,7 +170,7 @@ export function ServiceAreaSection() {
           {/* Interactive Google Map Left (explicit absolute fill to prevent 0px flex height collapse) */}
           <div
             ref={mapRevealRef}
-            className="md:col-span-6 flex flex-col border border-outline-variant bg-surface"
+            className="md:col-span-6 flex flex-col border border-outline-variant bg-surface [contain:layout_paint]"
           >
             <div className="relative w-full min-h-[340px] md:min-h-[420px] flex-1 overflow-hidden bg-surface-cream">
               <div className="absolute inset-0 w-full h-full">

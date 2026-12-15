@@ -42,24 +42,12 @@ export const NOVAIRE_MAPS_EMBED_URLS = {
 };
 
 export const IMAGES = {
-  heroProperty:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBNNuPeCGoIfJByR_f5PQJLzCpj0hacYopepGT89lZPf24TskGhM_McJtWIAvkThl1zOUwiBms7j4G_8-LPLPWCZiBxhK-20mDktzjRWhS4cHbQKoMBs7umK6JwemSu2_4LAnjT8Gq1pEI2zlPzKgD-OleF5mLZklK89AoWsbVc7wb6x9UDImIJmPyLq0nBlHAUAXWZCWvBR75UT-HjFMjOFGT0C9vYei-v4TuutEllrvpa6F_uTdUCGm6i9yQaCw',
-  logoWhite:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAxG9OqmUw9TN_Az1plcZ9u9y_o8QQzmBTQf8zo35UDDCmfMYWZcoPkL4ejpIOIfwVmdyWLahCx33fECHWzraR9CRw_KrGzhG0JO26jSOLlOnf5Xcxwkq428zaKlySaoy8eGA893NW63d5IAP_Vh-bqZ4jT9CQoH0cqiJpF1gS6atzeuBPJKbOtFShBQMH4YUeMFbQ9HilxwuNq37JhyiR_euoDZjDqlTiIs_wc0iPp2SCQuFJt822KNwNS',
-  aboutCrewHauling:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCdch9wztgTf2Xf2MglguvQlfjhLStUADvfd9fUp_MyO9znE09RB_EGlt9yTuh-T6gI7jhTr0dRsYzkOSToA1y0XovhhkqBjkSKodA84MKpME_BhYxuguRCVDx-ZAhdeDjUA6y0m7l20KY-qaGC60bz7mKRYS5srltCnqYbqhQqjakIXXEhfQnc6x5B_Scmz8nU5Rimis7FjEBuIWbFQP3jl2C-xCCmy-JrW2LchbHSk1xATTKFCFdIfg2JzOY',
-  serviceJunkRemoval:
-    'https://lh3.googleusercontent.com/aida/ALJJyrC-5nt8lM14Mei6lPV8LTZmKOpth0Obt6gVgfzYlRD0PDU8_4fCbAf0_SY1jU1rdGrXt_mvLZxdoGTc2SrxXoaG9-l7VI9ipzdbQoZF4-sGnE2ESEOWHCI7zF9YZXT43MW2ZeIfWYbheb24mMwyC6ENQb4Sqhx3UkkNZ8kUm0eIN7U_dG-Yo-OgJ9LiwY3D48NNRv6vCsC_a1UQ5n-EIIZuLHS5ym2Co66KBaja0mdflxf6O117MS1qeH62poCung',
-  serviceLandscaping:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDa-V5tzhCbixNcqP8dn8z2c0qV3Hdh1BPO07pQAUVszf0-JH32kOSSCZSauwpWR0dxk85fe94dt8aWznNJChqMhwe3mzKCwG7QIfQd1vyHpOhTKkDkUzMZ8bYDO_daBD71AX61iSRw7RaP33KQv9p5Ask95hf0_n4GQFKqJWZMbTvBc5zAmkWrKgp5YxHECjJI-sQhTvKX75z2OFCYvdcVHLlG8BR7uoylZA_Z2DBR11106ZsiogKIUXnAX_Q',
-  serviceLawnMowing:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBrfQm1ay9-BnHKLEHxrVNw0zGGuB1SovUqMNro6ik2cjw43LvyrWRoHQZWwR8ub_gCT_V-egAGUagBhuI4V8-Q28UME4tVaH_fQ7aI78EbCY39MR_Qk3nV7N66gLf7GOk2wQwxoCVUZl8moqNiJplpMpz8y-p4pk2V_O4ZvcxLHrMIscnLSZckYEs0ZvUTEm47rbJpjTOx9Y1nF6ggPvMpIZjJNKUEycyp2GJbKK3LbILW6LqLHx1SFAST76zH',
-  serviceWinterMemberships:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD_aQJp4R5FHJdq-dqWKNAnX-xo9d08oYfGrQzgWgehBavSKBhtVER__eBUWy73cYwQInjZBFb3fxJCawgSKS3EcwZyOPqq_TwYYV8QPva_Op3O0J8HGMTtz7HrKjgpOXDaklhrgRkvL66MRjPIn-qxCf-l5tGR9tL983yAKgOQTcUuuH1BPV413v_IMTlTUJO5LNRxs3jTlv8qmrUH4lBS8X-nrvd2QBwMZw686kenU0fWAv-BXRRfbmJUBjeRBwvPlTghrw',
-  bannerSpaceBack:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBfBKAZdR9ht75QByhBTv1UoIgtU0wMu1eYoUraAce3l0A1096JAswAB6AdQRHUYhDmSvuLfjMV2w8uiPRQXe-BkhkMYFLh6iUbwYhvw_dB9GoZ-EXtcr8KZdyLTlVlnqSt0B7_VtJ_T1lEgygqLWNVcrWKKp_QRHIzjouTvQSUfL__qR72f5F5FjZCOrJnEKwLaVRZrBbA_wzelTw2o8vpRE8r0UURGp-EoARpdU7n0KRvj6iH-A5f4FDZ4Q',
-  calgaryServiceMap:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDMxZV-pwCMdLWjQbGV0JQo0wcY0UpOBf4Pz3n0ww3xmB2_KExaBx4YOKRamS9kzS1hmeRvyyApUIlfAfr66AP201-YjJarzdMXoo130HEFhQW4OrNrsz5asDXU1ZDbu22YG5gEzCetfa-q5HDcnZMPvmXbWCKvd65veUSON_3KNwlnoqnXK8Fxrvu6Qn8Zc0rriNUw9H4Yi8RYDpyAdjq-xIwmslx9k4tQ4MaOS4A5rBCVqyjsOeOQjnPtd_A',
+  logoWhite: '/assets/aistudio/novaire-logo-white_ab900ab6.png',
+  aboutCrewHauling: '/src/assets/images/about_crew_hauling_1797360261080.jpg',
+  serviceJunkRemoval: '/src/assets/images/service_junk_removal_1797360260598.jpg',
+  serviceLandscaping: '/src/assets/images/service_landscaping_1797360261673.jpg',
+  serviceLawnMowing: '/src/assets/images/service_lawn_mowing_1797360262551.jpg',
+  serviceWinterMemberships: '/src/assets/images/service_winter_memberships_1797360262228.jpg',
   junkGarageBefore: '/src/assets/images/junk_garage_before_1797315162992.jpg',
   junkGarageAfter: '/src/assets/images/junk_garage_after_1797315162707.jpg',
   junkYardBefore: '/src/assets/images/junk_yard_before_1797315163125.jpg',

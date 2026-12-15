@@ -44,7 +44,7 @@ export function ResilientImage({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
-      className={className}
+      className={`[transform:translate3d(0,0,0)] ${className}`}
     />
   );
 }

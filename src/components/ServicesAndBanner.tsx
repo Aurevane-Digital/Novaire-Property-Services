@@ -35,8 +35,8 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
       if (servicesEl) {
         animateSplitWords(servicesHeadingRef.current, {
           trigger: servicesEl,
-          start: 'top 82%',
-          stagger: 0.045,
+          start: 'top 84%',
+          stagger: 0.04,
         });
 
         if (servicesHeaderWrapRef.current) {
@@ -44,8 +44,8 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
             servicesHeaderWrapRef.current.querySelectorAll('.services-fade-item'),
             {
               trigger: servicesEl,
-              start: 'top 82%',
-              stagger: 0.08,
+              start: 'top 84%',
+              stagger: 0.075,
               y: 16,
             }
           );
@@ -55,9 +55,9 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
           const cards = servicesGridRef.current.querySelectorAll<HTMLElement>('.service-card');
           animateStaggerGroup(cards, {
             trigger: servicesGridRef.current,
-            start: 'top 84%',
-            stagger: 0.1,
-            y: 34,
+            start: 'top 85%',
+            stagger: 0.09,
+            y: 28,
           });
 
           const mediaFrames =
@@ -65,11 +65,11 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
           mediaFrames.forEach((frame, index) => {
             animateClipReveal(frame, {
               trigger: servicesGridRef.current ?? frame,
-              start: 'top 84%',
+              start: 'top 85%',
               direction: 'up',
-              duration: 0.95,
-              delay: index * 0.09,
-              innerScale: 1.12,
+              duration: 0.85,
+              delay: index * 0.08,
+              innerScale: 1.08,
             });
           });
         }
@@ -78,17 +78,17 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
       if (bannerEl) {
         animateSplitWords(bannerHeadingRef.current, {
           trigger: bannerEl,
-          start: 'top 82%',
-          stagger: 0.05,
-          duration: 0.78,
+          start: 'top 84%',
+          stagger: 0.045,
+          duration: 0.72,
         });
 
         if (bannerCtaRef.current) {
           animateStaggerGroup([bannerCtaRef.current], {
             trigger: bannerEl,
-            start: 'top 80%',
-            y: 20,
-            delay: 0.16,
+            start: 'top 82%',
+            y: 18,
+            delay: 0.12,
           });
         }
 
@@ -97,16 +97,16 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
           mm.add('(min-width: 768px)', () => {
             gsap.fromTo(
               bannerParallaxRef.current,
-              { yPercent: -7, scale: 1.08 },
+              { yPercent: -6 },
               {
-                yPercent: 7,
-                scale: 1.02,
+                yPercent: 6,
                 ease: 'none',
+                force3D: true,
                 scrollTrigger: {
                   trigger: bannerEl,
                   start: 'top bottom',
                   end: 'bottom top',
-                  scrub: 0.6,
+                  scrub: 0.25,
                 },
               }
             );
@@ -160,7 +160,7 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
                 key={service.title}
                 className="service-card card-elevate group bg-surface border border-outline-variant rounded-none flex flex-col h-full"
               >
-                <div className="service-card-media aspect-[4/3] w-full overflow-hidden bg-surface-cream">
+                <div className="service-card-media aspect-[4/3] w-full overflow-hidden bg-surface-cream [contain:layout_paint]">
                   <ResilientImage
                     src={service.image}
                     alt={service.alt}
@@ -221,7 +221,7 @@ export function ServicesAndBanner({ onSelectService }: ServicesAndBannerProps) {
         <div
           ref={bannerParallaxRef}
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none will-change-transform"
+          className="absolute inset-0 pointer-events-none"
         >
           <BackgroundVideo
             src="/assets/hero-showcase-10s.mp4"

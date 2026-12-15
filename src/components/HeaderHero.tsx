@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CONTACT_INFO, IMAGES, NAV_LINKS } from '../data/novaireData';
+import { CONTACT_INFO, NAV_LINKS } from '../data/novaireData';
 import { gsap, MOTION_EASE, prefersReducedMotion } from '../motion/gsapConfig';
 import { BackgroundVideo } from './BackgroundVideo';
 import { MagneticWrap } from './MagneticButton';
+import { NovaireLogo } from './NovaireLogo';
 
 export function HeaderHero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -67,7 +68,7 @@ export function HeaderHero() {
           { clipPath: 'inset(4% 3% 4% 3%)' },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 1.0,
+            duration: 0.95,
             ease: MOTION_EASE.curtain,
             clearProps: 'clipPath',
           },
@@ -78,9 +79,25 @@ export function HeaderHero() {
       if (heroMediaParallaxRef.current) {
         loadTl.fromTo(
           heroMediaParallaxRef.current,
-          { scale: 1.08 },
-          { scale: 1, duration: 1.35, ease: MOTION_EASE.editorial },
+          { scale: 1.07 },
+          { scale: 1, duration: 1.2, ease: MOTION_EASE.editorial, force3D: true },
           0
+        );
+      }
+
+      if (heroLogoMaskRef.current) {
+        loadTl.fromTo(
+          heroLogoMaskRef.current,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: MOTION_EASE.editorial,
+            force3D: true,
+            clearProps: 'transform,opacity',
+          },
+          0.1
         );
       }
 
@@ -93,8 +110,9 @@ export function HeaderHero() {
             {
               y: 0,
               opacity: 1,
-              duration: 0.55,
+              duration: 0.52,
               stagger: 0.04,
+              force3D: true,
               clearProps: 'transform,opacity',
             },
             0.05
@@ -109,26 +127,27 @@ export function HeaderHero() {
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
+            duration: 0.68,
+            force3D: true,
             clearProps: 'transform,opacity',
           },
-          0.38
+          0.32
         );
       }
 
-      // Layered scroll-linked parallax on desktop (skipped on mobile to prevent video layer recompositing lag)
+      // Layered scroll-linked parallax on desktop (translation-only on video layer for 60fps smoothness)
       const mm = gsap.matchMedia();
       mm.add('(min-width: 768px)', () => {
         if (heroMediaParallaxRef.current) {
           gsap.to(heroMediaParallaxRef.current, {
-            yPercent: 14,
-            scale: 1.06,
+            yPercent: 12,
             ease: 'none',
+            force3D: true,
             scrollTrigger: {
               trigger: header,
               start: 'top top',
               end: 'bottom top',
-              scrub: 0.5,
+              scrub: 0.25,
             },
           });
         }
@@ -138,11 +157,12 @@ export function HeaderHero() {
             y: -34,
             opacity: 0.25,
             ease: 'none',
+            force3D: true,
             scrollTrigger: {
               trigger: header,
               start: 'top top',
               end: 'bottom top',
-              scrub: 0.5,
+              scrub: 0.25,
             },
           });
         }
@@ -232,6 +252,7 @@ export function HeaderHero() {
           stagger: 0.045,
           delay: 0.06,
           ease: MOTION_EASE.editorial,
+          force3D: true,
           clearProps: 'transform,opacity',
         }
       );
@@ -254,15 +275,7 @@ export function HeaderHero() {
       >
         <div className="max-w-[1140px] mx-auto px-page-margin py-2 md:py-3 flex items-center justify-between gap-gutter-lg">
           <a href="#home" className="flex items-center shrink-0">
-            <img
-              src={IMAGES.logoWhite}
-              alt="Novaire Property Services"
-              referrerPolicy="no-referrer"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              className="h-11 md:h-14 w-auto object-contain mix-blend-screen"
-            />
+            <NovaireLogo variant="compact" className="h-11 md:h-14 w-auto" />
           </a>
 
           <div className="hidden md:flex items-center gap-gutter-lg">
@@ -352,7 +365,7 @@ export function HeaderHero() {
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none overflow-hidden [contain:layout_paint]"
         >
-          <div ref={heroMediaParallaxRef} className="w-full h-full will-change-transform">
+          <div ref={heroMediaParallaxRef} className="w-full h-full">
             <BackgroundVideo
               src="/assets/hero-showcase-10s.mp4"
               poster="/assets/hero-showcase-poster.jpg"
@@ -368,24 +381,16 @@ export function HeaderHero() {
         {/* Centered Hero Logo & Single CTA */}
         <div
           ref={heroContentScrollRef}
-          className="relative z-10 max-w-[1140px] mx-auto px-page-margin py-section-sm md:py-section-lg flex flex-col items-center text-center gap-gutter-md md:gap-gutter-lg my-auto will-change-transform"
+          className="relative z-10 max-w-[1140px] mx-auto px-page-margin py-section-sm md:py-section-lg flex flex-col items-center text-center gap-gutter-md md:gap-gutter-lg my-auto"
         >
-        <div ref={heroLogoMouseRef} className="will-change-transform">
+        <div ref={heroLogoMouseRef}>
           <div ref={heroLogoMaskRef} className="flex flex-col items-center">
-            <img
-              src={IMAGES.logoWhite}
-              alt="Novaire Property Services"
-              referrerPolicy="no-referrer"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              className="h-40 md:h-56 w-auto object-contain mix-blend-screen"
-            />
+            <NovaireLogo variant="hero" className="h-40 md:h-56 w-auto" />
             <h1 className="sr-only">Novaire Property Services</h1>
           </div>
         </div>
 
-        <div ref={heroCtaMouseRef} className="will-change-transform">
+        <div ref={heroCtaMouseRef}>
           <MagneticWrap strength={6}>
             <a
               href="#quote"

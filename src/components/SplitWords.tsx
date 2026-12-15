@@ -24,7 +24,7 @@ export function SplitWords({
         {words.map((word, index) => (
           <Fragment key={`${word}-${index}`}>
             <span className="inline-block overflow-hidden align-bottom py-[0.04em] -my-[0.04em] leading-[inherit]">
-              <span className={`split-word inline-block will-change-transform ${wordClassName}`}>
+              <span className={`split-word inline-block ${wordClassName}`}>
                 {word}
               </span>
             </span>

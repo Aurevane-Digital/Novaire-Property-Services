@@ -92,9 +92,9 @@ export function ProofAndFaq() {
             jobGridRef.current.querySelectorAll('.job-slider-card'),
             {
               trigger: jobGridRef.current,
-              start: 'top 84%',
-              stagger: 0.14,
-              y: 28,
+              start: 'top 85%',
+              stagger: 0.12,
+              y: 26,
             }
           );
         }
@@ -108,11 +108,12 @@ export function ProofAndFaq() {
               {
                 y: -10,
                 ease: 'none',
+                force3D: true,
                 scrollTrigger: {
                   trigger: jobEl,
                   start: 'top bottom',
                   end: 'bottom top',
-                  scrub: 0.6,
+                  scrub: 0.25,
                 },
               }
             );
@@ -122,11 +123,12 @@ export function ProofAndFaq() {
               {
                 y: 10,
                 ease: 'none',
+                force3D: true,
                 scrollTrigger: {
                   trigger: jobEl,
                   start: 'top bottom',
                   end: 'bottom top',
-                  scrub: 0.6,
+                  scrub: 0.25,
                 },
               }
             );
@@ -295,9 +297,9 @@ export function ProofAndFaq() {
               <div
                 key={work.id}
                 ref={index === 0 ? jobParallax1Ref : jobParallax2Ref}
-                className="job-slider-card will-change-transform"
+                className="job-slider-card"
               >
-                <BeforeAfterSlider item={work} introDelay={index * 0.14} />
+                <BeforeAfterSlider item={work} introDelay={index * 0.12} />
               </div>
             ))}
           </div>
