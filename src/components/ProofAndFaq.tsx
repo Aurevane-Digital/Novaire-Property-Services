@@ -1,20 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import {
-  CONTACT_INFO,
+  BEFORE_AFTER_WORKS,
   FAQ_ITEMS,
-  IMAGES,
   NOVAIRE_MAPS_URL,
   REVIEW_CARDS,
 } from '../data/novaireData';
 import {
-  animateClipReveal,
   animateSplitWords,
   animateStaggerGroup,
   gsap,
   prefersReducedMotion,
 } from '../motion/gsapConfig';
-import { ResilientImage } from './ResilientImage';
-import { InstagramLogo } from './SocialIcons';
+import { BeforeAfterSlider } from './BeforeAfterSlider';
 import { SplitWords } from './SplitWords';
 
 export function ProofAndFaq() {
@@ -28,8 +25,7 @@ export function ProofAndFaq() {
   const jobSectionRef = useRef<HTMLElement | null>(null);
   const jobHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const jobHeaderWrapRef = useRef<HTMLDivElement | null>(null);
-  const jobFrame1Ref = useRef<HTMLAnchorElement | null>(null);
-  const jobFrame2Ref = useRef<HTMLAnchorElement | null>(null);
+  const jobGridRef = useRef<HTMLDivElement | null>(null);
   const jobParallax1Ref = useRef<HTMLDivElement | null>(null);
   const jobParallax2Ref = useRef<HTMLDivElement | null>(null);
 
@@ -91,31 +87,26 @@ export function ProofAndFaq() {
           );
         }
 
-        animateClipReveal(jobFrame1Ref.current, {
-          trigger: jobEl,
-          start: 'top 78%',
-          direction: 'up',
-          duration: 1.0,
-          innerScale: 1.12,
-        });
-
-        animateClipReveal(jobFrame2Ref.current, {
-          trigger: jobEl,
-          start: 'top 78%',
-          direction: 'up',
-          duration: 1.0,
-          delay: 0.14,
-          innerScale: 1.12,
-        });
+        if (jobGridRef.current) {
+          animateStaggerGroup(
+            jobGridRef.current.querySelectorAll('.job-slider-card'),
+            {
+              trigger: jobGridRef.current,
+              start: 'top 84%',
+              stagger: 0.14,
+              y: 28,
+            }
+          );
+        }
 
         if (!prefersReducedMotion() && jobParallax1Ref.current && jobParallax2Ref.current) {
           const mm = gsap.matchMedia();
           mm.add('(min-width: 768px)', () => {
             gsap.fromTo(
               jobParallax1Ref.current,
-              { y: 12 },
+              { y: 10 },
               {
-                y: -12,
+                y: -10,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: jobEl,
@@ -127,9 +118,9 @@ export function ProofAndFaq() {
             );
             gsap.fromTo(
               jobParallax2Ref.current,
-              { y: -12 },
+              { y: -10 },
               {
-                y: 12,
+                y: 10,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: jobEl,
@@ -267,7 +258,7 @@ export function ProofAndFaq() {
         </div>
       </section>
 
-      {/* 11. "ON THE JOB": TWO TALL PHOTO PLACEHOLDERS LINKING TO INSTAGRAM */}
+      {/* 11. "OUR WORK": INTERACTIVE BEFORE & AFTER JUNK REMOVAL SLIDERS */}
       <section
         ref={jobSectionRef}
         id="on-the-job"
@@ -279,75 +270,36 @@ export function ProofAndFaq() {
             className="text-center flex flex-col items-center gap-gutter-xs"
           >
             <p className="job-fade-item font-body text-label-sm uppercase text-on-surface-variant">
-              Follow The Work
+              Junk Removal Results
             </p>
             <h2
               ref={jobHeadingRef}
               className="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface"
             >
-              <SplitWords text="On The Job." />
+              <SplitWords text="Our Work." />
               <br />
               <span className="text-accent-text">
-                <SplitWords text="On Instagram." />
+                <SplitWords text="Before & After." />
               </span>
             </h2>
-            <p className="job-fade-item font-body text-body-sm text-on-surface-variant">
-              Property care across Calgary ·{' '}
-              <a
-                href={CONTACT_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent-text hover:underline font-bold"
-              >
-                {CONTACT_INFO.instagramHandle}
-              </a>
+            <p className="job-fade-item font-body text-body-md text-on-surface-variant max-w-xl">
+              Drag across each photo to compare before and after junk removal in Calgary.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-gutter-sm md:gap-gutter-lg max-w-2xl w-full">
-            <div ref={jobParallax1Ref} className="will-change-transform">
-              <a
-                ref={jobFrame1Ref}
-                href={CONTACT_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View Novaire Property Services on Instagram"
-                className="group relative aspect-[3/4] overflow-hidden border border-outline-variant bg-surface-cream block"
+          <div
+            ref={jobGridRef}
+            className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg w-full"
+          >
+            {BEFORE_AFTER_WORKS.map((work, index) => (
+              <div
+                key={work.id}
+                ref={index === 0 ? jobParallax1Ref : jobParallax2Ref}
+                className="job-slider-card will-change-transform"
               >
-                <ResilientImage
-                  src={IMAGES.jobInstagram1}
-                  alt="Novaire crew member loading yard waste in Calgary"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                  fallbackLabel="On The Job · Calgary"
-                  fallbackIcon="photo_camera"
-                />
-                <div className="absolute top-2 right-2 md:top-3 md:right-3 bg-primary text-on-primary p-2 flex items-center justify-center group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change">
-                  <InstagramLogo className="w-5 h-5" />
-                </div>
-              </a>
-            </div>
-
-            <div ref={jobParallax2Ref} className="will-change-transform">
-              <a
-                ref={jobFrame2Ref}
-                href={CONTACT_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View Novaire Property Services on Instagram"
-                className="group relative aspect-[3/4] overflow-hidden border border-outline-variant bg-surface-cream block"
-              >
-                <ResilientImage
-                  src={IMAGES.jobInstagram2}
-                  alt="Cleared Calgary residential patio and driveway"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                  fallbackLabel="Cleared Residential Patio"
-                  fallbackIcon="photo_camera"
-                />
-                <div className="absolute top-2 right-2 md:top-3 md:right-3 bg-primary text-on-primary p-2 flex items-center justify-center group-hover:bg-accent group-hover:text-on-accent transition-colors duration-state-change">
-                  <InstagramLogo className="w-5 h-5" />
-                </div>
-              </a>
-            </div>
+                <BeforeAfterSlider item={work} introDelay={index * 0.14} />
+              </div>
+            ))}
           </div>
 
           <p className="font-body text-body-sm text-on-surface-variant text-center -mt-gutter-sm">

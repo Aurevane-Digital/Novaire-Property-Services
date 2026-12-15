@@ -89,33 +89,17 @@ export function HeaderHero() {
         if (navItems.length > 0) {
           loadTl.fromTo(
             navItems,
-            { y: -12, opacity: 0 },
+            { y: -10, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.65,
-              stagger: 0.045,
+              duration: 0.55,
+              stagger: 0.04,
               clearProps: 'transform,opacity',
             },
-            0.08
+            0.05
           );
         }
-      }
-
-      if (heroLogoMaskRef.current) {
-        loadTl.fromTo(
-          heroLogoMaskRef.current,
-          { clipPath: 'inset(100% 0% 0% 0%)', y: 22, opacity: 0 },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            y: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: MOTION_EASE.curtain,
-            clearProps: 'clipPath,transform,opacity',
-          },
-          0.16
-        );
       }
 
       if (heroCtaMouseRef.current) {
@@ -269,11 +253,14 @@ export function HeaderHero() {
         }`}
       >
         <div className="max-w-[1140px] mx-auto px-page-margin py-2 md:py-3 flex items-center justify-between gap-gutter-lg">
-          <a href="#home" className="hero-nav-item flex items-center shrink-0">
+          <a href="#home" className="flex items-center shrink-0">
             <img
               src={IMAGES.logoWhite}
               alt="Novaire Property Services"
               referrerPolicy="no-referrer"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="h-11 md:h-14 w-auto object-contain mix-blend-screen"
             />
           </a>
@@ -325,40 +312,31 @@ export function HeaderHero() {
             id="mobile-drawer"
             className="md:hidden bg-primary-deep border-t border-primary-muted/25 px-page-margin py-gutter-md flex flex-col gap-gutter-sm"
           >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`font-headline text-label-lg uppercase transition-colors py-1.5 ${
+                  activeHref === link.href
+                    ? 'text-accent'
+                    : 'text-on-primary hover:text-accent'
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
             <a
-              href="#about"
+              href={CONTACT_INFO.phoneHref}
               onClick={() => setMobileMenuOpen(false)}
-              className="font-headline text-label-lg uppercase text-on-primary hover:text-accent transition-colors py-1"
+              className="mt-gutter-xs btn-architectural inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 border border-on-primary/70 text-on-primary hover:bg-accent hover:text-on-accent hover:border-accent rounded-none whitespace-nowrap"
             >
-              About
-            </a>
-            <a
-              href="#services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-headline text-label-lg uppercase text-on-primary hover:text-accent transition-colors py-1"
-            >
-              Services
-            </a>
-            <a
-              href="#service-area"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-headline text-label-lg uppercase text-on-primary hover:text-accent transition-colors py-1"
-            >
-              Service Area
-            </a>
-            <a
-              href="#faq"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-headline text-label-lg uppercase text-on-primary hover:text-accent transition-colors py-1"
-            >
-              FAQ
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-headline text-label-lg uppercase text-accent py-1"
-            >
-              Contact
+              <span className="material-symbols-outlined text-base" aria-hidden="true">
+                call
+              </span>
+              <span className="font-body text-label-sm uppercase tabular-nums">
+                {CONTACT_INFO.phoneDisplay}
+              </span>
             </a>
           </div>
         )}
@@ -398,6 +376,9 @@ export function HeaderHero() {
               src={IMAGES.logoWhite}
               alt="Novaire Property Services"
               referrerPolicy="no-referrer"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="h-40 md:h-56 w-auto object-contain mix-blend-screen"
             />
             <h1 className="sr-only">Novaire Property Services</h1>

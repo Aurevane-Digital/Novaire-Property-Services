@@ -60,11 +60,53 @@ export const IMAGES = {
     'https://lh3.googleusercontent.com/aida/ALJJyrBfBKAZdR9ht75QByhBTv1UoIgtU0wMu1eYoUraAce3l0A1096JAswAB6AdQRHUYhDmSvuLfjMV2w8uiPRQXe-BkhkMYFLh6iUbwYhvw_dB9GoZ-EXtcr8KZdyLTlVlnqSt0B7_VtJ_T1lEgygqLWNVcrWKKp_QRHIzjouTvQSUfL__qR72f5F5FjZCOrJnEKwLaVRZrBbA_wzelTw2o8vpRE8r0UURGp-EoARpdU7n0KRvj6iH-A5f4FDZ4Q',
   calgaryServiceMap:
     'https://lh3.googleusercontent.com/aida/ALJJyrDMxZV-pwCMdLWjQbGV0JQo0wcY0UpOBf4Pz3n0ww3xmB2_KExaBx4YOKRamS9kzS1hmeRvyyApUIlfAfr66AP201-YjJarzdMXoo130HEFhQW4OrNrsz5asDXU1ZDbu22YG5gEzCetfa-q5HDcnZMPvmXbWCKvd65veUSON_3KNwlnoqnXK8Fxrvu6Qn8Zc0rriNUw9H4Yi8RYDpyAdjq-xIwmslx9k4tQ4MaOS4A5rBCVqyjsOeOQjnPtd_A',
-  jobInstagram1:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBbCjM5_6L2Arnnv86bgRieJ6kjF5zXtWDZvj3Iqg6JJoBxHzr2dgfanMUTMa84cXRHpmSL91ihoMt1QydG0wxyy4daKQma14h36q6qpnIbhJ-Pq4sRAIcbXN2jk_HpkWqm8KLHyIyW37SpxbdcCjEDXMX7d0PNp3gXDL8HBuG-P88UlraoFnfl3rW_GUa_fAKS4WT3wVQc1JQ4_o_eFqY4CwJ_pTeNx7ubugzJxWyGLYjaZy-XfVVtxDc',
-  jobInstagram2:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA0P3MfIqHlbYTMrLmXJzTRIqGOphiuF13TC2okg9ArQVVePr1U_2xY8sSpJ2O57oAzTXyE8zHYdvHIXcgde2GgpyMguYmnjvfBDurC2DuCrRi0Wk-FUnz4Xxi6wM5a-_vF3skGLedq099ULbhpz1qAAISuAE4Il9_PaBhErzd27FXu4amLp9UVoX709F820wA_kxJXRWapQEBNSwCLy4lFWQ1RI99vacdJNHRcusMOeFAEUPx5LXdj5jo',
+  junkGarageBefore: '/src/assets/images/junk_garage_before_1797315162992.jpg',
+  junkGarageAfter: '/src/assets/images/junk_garage_after_1797315162707.jpg',
+  junkYardBefore: '/src/assets/images/junk_yard_before_1797315163125.jpg',
+  junkYardAfter: '/src/assets/images/junk_yard_after_1797315162689.jpg',
 };
+
+export interface BeforeAfterWorkItem {
+  id: string;
+  title: string;
+  location: string;
+  summary: string;
+  beforeImage: string;
+  afterImage: string;
+  beforeAlt: string;
+  afterAlt: string;
+  flipAfterHorizontal?: boolean;
+}
+
+export const BEFORE_AFTER_WORKS: BeforeAfterWorkItem[] = [
+  {
+    id: 'garage-cleanout',
+    title: 'Two-Car Garage Cleanout',
+    location: 'NW Calgary',
+    summary:
+      'Removed worn furniture, mattresses, stacked moving boxes, scrap lumber, and finished with a full floor sweep.',
+    beforeImage: IMAGES.junkGarageBefore,
+    afterImage: IMAGES.junkGarageAfter,
+    beforeAlt:
+      'Two-car residential garage in Calgary packed with old furniture, cardboard boxes, mattress, and clutter before junk removal',
+    afterAlt:
+      'Completely cleared and freshly swept two-car residential garage in Calgary after junk removal',
+  },
+  {
+    id: 'driveway-reno-debris',
+    title: 'Driveway & Renovation Debris',
+    location: 'SW Calgary',
+    summary:
+      'Hauled away torn-out cabinetry, construction scrap wood, contractor bags, and leftover patio clutter.',
+    beforeImage: IMAGES.junkYardBefore,
+    afterImage: IMAGES.junkYardAfter,
+    beforeAlt:
+      'Calgary residential driveway piled with torn-out cabinets, contractor bags, and renovation scrap wood before removal',
+    afterAlt:
+      'Spotless cleared concrete driveway and tidy side yard in Calgary after Novaire junk removal',
+    flipAfterHorizontal: true,
+  },
+];
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },

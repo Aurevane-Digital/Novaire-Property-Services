@@ -11,7 +11,7 @@ const TRACK_COPIES = [0, 1, 2];
 
 export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const labelRef = useRef<HTMLParagraphElement | null>(null);
+  const labelRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
     const preloadUrls = [
@@ -21,8 +21,10 @@ export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
       IMAGES.serviceWinterMemberships,
       IMAGES.aboutCrewHauling,
       IMAGES.calgaryServiceMap,
-      IMAGES.jobInstagram1,
-      IMAGES.jobInstagram2,
+      IMAGES.junkGarageBefore,
+      IMAGES.junkGarageAfter,
+      IMAGES.junkYardBefore,
+      IMAGES.junkYardAfter,
     ];
 
     const warmCache = () => {
@@ -78,12 +80,15 @@ export function ServiceMarquee({ onSelectService }: ServiceMarqueeProps) {
       className="w-full bg-surface border-b border-outline-variant py-gutter-lg overflow-hidden"
     >
       <div className="flex flex-col items-center gap-gutter-md">
-        <p
+        <h2
           ref={labelRef}
-          className="font-body text-label-sm uppercase text-on-surface-variant text-center px-page-margin"
+          className="font-headline text-headline-md md:text-headline-lg uppercase text-on-surface text-center px-page-margin text-balance"
         >
-          <SplitWords text="Calgary Junk Removal & Year-Round Property Care" />
-        </p>
+          <SplitWords text="Calgary Junk Removal &" />{' '}
+          <span className="text-accent-text">
+            <SplitWords text="Year-Round Property Care" />
+          </span>
+        </h2>
         <div className="w-full overflow-hidden">
           <div className="flex w-max animate-novaire-marquee transform-gpu">
             {[0, 1].map((dupIdx) => (
